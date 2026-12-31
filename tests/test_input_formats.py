@@ -38,7 +38,7 @@ def test_cli_truncated_excel(tmp_path):
         capture_output=True, text=True, timeout=60,
     )
     assert result.returncode == 2, result.stderr
-    assert str(damaged) in result.stderr
+    assert repr(str(damaged)) in result.stderr
     assert "Could not analyze" in result.stderr
     assert "Traceback" not in result.stderr
     assert not output.exists()
